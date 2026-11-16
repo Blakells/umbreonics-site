@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+<BaseLayout title="Privacy · Umbreonics" description="What umbreonics.com and its contact address do with your data: no cookies, no analytics, nothing loaded from other companies.">
+  <div class="container">
+    <article class="privacy prose">
+      <p class="label">Privacy</p>
+      <h1>Privacy</h1>
+      <p>
+        This site sets no cookies, runs no analytics and loads nothing from other companies. Its fonts are
+        served from umbreonics.com itself.
+      </p>
+      <p>
+        The site is hosted on GitHub Pages. GitHub may record visitors' IP addresses for security, as its
+        {' '}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> describes.
+      </p>
+      <p>
+        Email you send to <a href={`mailto:${site.email}`}>{site.email}</a> passes through Cloudflare's email
+        routing and is delivered to a Gmail inbox that only Umbreonics reads. We use it only to reply to you.
+      </p>
+      <p>{site.legalName}, {site.location}.</p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .privacy { padding-top: clamp(var(--space-7), 8vw, 5.9rem); }
+  .privacy h1 { font-size: var(--step-3); }
+</style>

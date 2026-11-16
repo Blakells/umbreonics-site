@@ -1,0 +1,46 @@
+---
+import Button from '../components/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mailto, SUBJECTS } from '../lib/mail';
+import { site } from '../lib/site';
+---
+<BaseLayout
+  title="Contact · Umbreonics"
+  description={`Email ${site.email} to book a demo, ask for a quote or apply to be one of five pilot businesses. Based in Florence, SC.`}
+>
+  <div class="container contact">
+    <section class="page-head" aria-labelledby="page-heading">
+      <p class="label">Contact</p>
+      <h1 id="page-heading">Tell us about your business.</h1>
+      <p class="lede">Email is the way to reach us. We will reply to set up a demo or put together a quote.</p>
+    </section>
+
+    <p class="contact__address"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+    <div class="contact__actions">
+      <Button href={mailto(SUBJECTS.demo)}>Book a demo</Button>
+      <Button href={mailto(SUBJECTS.quote)} variant="secondary">Get a quote</Button>
+      <Button href={mailto(SUBJECTS.pilot)} variant="secondary">Apply to be a pilot</Button>
+    </div>
+
+    <section class="contact__include" aria-labelledby="include-heading">
+      <h2 id="include-heading">What to include</h2>
+      <ul class="ticks">
+        <li>The kind of business you run.</li>
+        <li>Roughly how many people would use it.</li>
+        <li>What you would like AI to help with.</li>
+      </ul>
+    </section>
+
+    <p>Based in {site.location}. Setup is on site in the Florence area, or remote.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-6); max-width: 50rem; }
+  .page-head { display: grid; gap: var(--space-5); padding-top: clamp(var(--space-7), 8vw, 5.9rem); }
+  .contact__address { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); overflow-wrap: anywhere; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .contact__include { display: grid; gap: var(--space-3); }
+  .contact__include h2 { font-size: var(--step-2); }
+</style>
