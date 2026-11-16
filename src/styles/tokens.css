@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+
+  /* From the pitch deck. */
+  --color-paper: #f3f1ec;
+  --color-card: #fbfaf6;
+  --color-sand: #e7e2d7;
+  --color-line: #e0dacb;
+  --color-line-strong: #cdc6b6;
+  --color-heading: #121821;
+  --color-text: #4a5260;
+  --color-accent: #1f6f62;
+  --color-ink: #0e131b;
+  --color-panel: #182130;
+  --color-teal: #3ccfbe;
+  --color-mist: #b8c3cf;
+  --color-on-ink: #f3f1ec;
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.3125rem;
+  --step-3: clamp(1.75rem, 4vw, 2.25rem);
+  --step-4: clamp(2.375rem, 7vw, 3.8rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5.5rem;
+
+  --radius: 12px;
+  --radius-button: 8px;
+  --measure: 66ch;
+  --page-max: 75rem;
+  --gutter: clamp(1rem, 5vw, 4.5rem);
+  --label-tracking: 0.16em;
+}
