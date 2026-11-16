@@ -1,0 +1,25 @@
+---
+import { mailto, SUBJECTS } from '../lib/mail';
+import { site } from '../lib/site';
+import Button from './Button.astro';
+---
+<section class="pilot" aria-labelledby="pilot-heading">
+  <div class="pilot__text">
+    <p class="label">Pilot program</p>
+    <h2 id="pilot-heading">Five pilot businesses, early 2027.</h2>
+    <p>
+      The platform goes live in {site.launch}. We are taking on five businesses in the Florence area as
+      pilots. Pilots start with the Launch Package at a discount and work directly with the person
+      building the platform. In return, we ask for real documents, real workflows and honest feedback.
+    </p>
+  </div>
+  <Button href={mailto(SUBJECTS.pilot)}>Apply to be a pilot</Button>
+</section>
+
+<style>
+  .pilot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-7);
+    background: var(--color-sand); border-radius: var(--radius); padding: var(--space-7) clamp(var(--space-5), 5vw, 3.4rem);
+  }
+  .pilot__text { display: grid; gap: var(--space-3); max-width: 40rem; }
+</style>

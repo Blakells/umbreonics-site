@@ -1,0 +1,40 @@
+---
+import { content } from '../lib/content';
+
+const { criteria, options } = content.comparison;
+---
+<div class="compare">
+  {options.map((option) => (
+    <section class:list={['compare__option', { 'compare__option--ours': option.ours }]} aria-label={option.name}>
+      <h3 class="compare__name">{option.name}</h3>
+      <dl class="compare__rows">
+        {criteria.map((criterion, index) => (
+          <div>
+            <dt>{criterion}</dt>
+            <dd>{option.values[index]}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</div>
+
+<style>
+  .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .compare__option {
+    display: grid; gap: var(--space-4); align-content: start;
+    border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-5);
+  }
+  .compare__option--ours { background: var(--color-card); border-color: rgb(31 111 98 / 0.45); }
+  .compare__name { font-size: 1.0625rem; }
+  .compare__option--ours .compare__name { color: var(--color-accent); }
+  .compare__rows { display: grid; gap: var(--space-4); margin: 0; }
+  .compare__rows dt {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.6875rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text);
+  }
+  .compare__rows dd { margin: 0; font-size: 0.9375rem; color: var(--color-heading); }
+  @media (max-width: 52rem) {
+    .compare { grid-template-columns: 1fr; }
+  }
+</style>

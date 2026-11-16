@@ -1,0 +1,32 @@
+---
+import { mailto, SUBJECTS } from '../lib/mail';
+import { site } from '../lib/site';
+import Button from './Button.astro';
+---
+<section class="contact-band" aria-labelledby="contact-band-heading">
+  <div class="contact-band__text">
+    <h2 id="contact-band-heading">Tell us what your team spends time on.</h2>
+    <p>
+      A short conversation is enough to know whether Umbreonics fits your business. Email us with the kind
+      of work you do, roughly how many people, and what you would like AI to help with.
+    </p>
+  </div>
+  <div class="contact-band__actions">
+    <Button href={mailto(SUBJECTS.demo)}>Book a demo</Button>
+    <a class="contact-band__mail" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</section>
+
+<style>
+  .contact-band {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6) var(--space-7); align-items: center;
+    border-top: 1px solid var(--color-line); padding-top: var(--space-7);
+  }
+  .contact-band__text { display: grid; gap: var(--space-3); max-width: 40rem; }
+  .contact-band__actions { display: grid; gap: var(--space-3); justify-items: center; }
+  .contact-band__mail { font-family: var(--font-mono); font-size: 0.8125rem; }
+  @media (max-width: 52rem) {
+    .contact-band { grid-template-columns: 1fr; }
+    .contact-band__actions { justify-items: start; }
+  }
+</style>

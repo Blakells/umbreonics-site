@@ -1,0 +1,47 @@
+---
+import { content } from '../lib/content';
+---
+<ol class="flow">
+  {content.flow.map((node, index) => (
+    <li class:list={['flow__node', { 'flow__node--ours': index === 1 }]}>
+      <p class="flow__label">{node.label}</p>
+      <h3 class="flow__title">{node.title}</h3>
+      <ul class="ticks flow__items">
+        {node.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow {
+    display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: var(--space-7);
+    list-style: none; padding: 0; margin: 0;
+  }
+  .flow__node {
+    position: relative; display: grid; gap: var(--space-2); align-content: start;
+    background: var(--color-panel); border: 1px solid rgb(184 195 207 / 0.16); border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+  .flow__node:not(:last-child)::after {
+    content: '→' / ''; position: absolute; right: calc(-1 * var(--space-7) / 2); top: 50%;
+    transform: translate(50%, -50%); color: var(--color-mist); font-size: 1.25rem;
+  }
+  .flow__node--ours { border-color: rgb(60 207 190 / 0.55); }
+  .flow__label {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.6875rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-mist);
+  }
+  .flow__node--ours .flow__label { color: var(--color-teal); }
+  .flow__title { font-size: 1.0625rem; }
+  .flow__items { font-size: 0.875rem; color: #d5dde5; }
+  .flow__items li::before { background: var(--color-mist); border-radius: 50%; }
+  .flow__node--ours .flow__items li::before { background: var(--color-teal); }
+  @media (max-width: 52rem) {
+    .flow { grid-template-columns: 1fr; gap: var(--space-7); }
+    .flow__node:not(:last-child)::after {
+      content: '↓' / ''; right: auto; left: 50%; top: auto; bottom: calc(-1 * var(--space-7) / 2);
+      transform: translate(-50%, 50%);
+    }
+  }
+</style>
