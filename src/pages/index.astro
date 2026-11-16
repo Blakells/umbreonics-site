@@ -1,0 +1,169 @@
+---
+import Button from '../components/Button.astro';
+import Comparison from '../components/Comparison.astro';
+import ContactBand from '../components/ContactBand.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import PilotCallout from '../components/PilotCallout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import StatusChip from '../components/StatusChip.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../lib/content';
+import { mailto, SUBJECTS } from '../lib/mail';
+import { site } from '../lib/site';
+
+const facts = [
+  { label: 'Hardware', value: site.hardware.gpus },
+  { label: 'GPU memory', value: `${site.hardware.memory} in total` },
+  { label: 'Where it will run', value: 'Florence, South Carolina' },
+  { label: 'Live from', value: site.launch },
+];
+---
+<BaseLayout
+  title="Umbreonics · Private AI for small businesses in Florence, SC"
+  description={`Private AI for small businesses, on GPUs in Florence, South Carolina. Going live ${site.launch}; taking five pilot businesses now.`}
+>
+  <div class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <StatusChip />
+      <h1 id="hero-heading">Private AI for your business, kept here in Florence.</h1>
+      <p class="lede">
+        Umbreonics is building a private AI platform on its own GPUs in Florence, South Carolina. From
+        {' '}{site.launch}, your team will get an assistant that answers from your own files, drafts the emails
+        and quotes, and finishes routine work on a schedule. No request goes to an outside AI provider, and
+        your data never trains anyone else's model.
+      </p>
+      <div class="hero__actions">
+        <Button href={mailto(SUBJECTS.demo)}>Book a demo</Button>
+        <Button href={mailto(SUBJECTS.quote)} variant="secondary">Get a quote</Button>
+      </div>
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="section problem" aria-labelledby="problem-heading">
+      <div class="problem__head">
+        <p class="label">The problem</p>
+        <h2 id="problem-heading">The barrier is not interest. It is trust.</h2>
+      </div>
+      <div class="problem__body">
+        <p class="problem__stat"><strong>{site.problem.figure}</strong> {site.problem.claim}</p>
+        <p class="problem__source">Source: {site.problem.source}.</p>
+        <p>
+          The tools are useful. Handing client ledgers, tax records, policy files and case notes to a
+          third-party cloud is the part most owners do not want to do. Umbreonics is being built so you do not
+          have to choose between useful and careful.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-heading">
+      <div class="section__head">
+        <p class="label">Services</p>
+        <h2 id="services-heading">Three ways to start.</h2>
+        <p>All three go live in {site.launch}. Every business is quoted individually.</p>
+      </div>
+      <div class="cards">
+        {content.services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </section>
+  </div>
+
+  <section class="dark band" aria-labelledby="how-heading">
+    <div class="container band__inner">
+      <div class="section__head">
+        <p class="label">How it works</p>
+        <h2 id="how-heading">From your files to your team's answers.</h2>
+      </div>
+      <FlowDiagram />
+      <p class="band__note">
+        When the platform goes live in {site.launch}, the whole stack will run on {site.hardware.gpus} GPUs
+        in Florence, South Carolina. No outside AI provider is in the path, and nothing your business sends is
+        used to train a model for anyone else. <a href="/how-it-works/">More on how it works</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section" aria-labelledby="who-heading">
+      <div class="section__head">
+        <p class="label">Who it is for</p>
+        <h2 id="who-heading">Designed for businesses that hold other people's information.</h2>
+      </div>
+      <ul class="firms">
+        {content.firms.map((firm) => (
+          <li><h3 class="firms__name">{firm.name}</h3><p>{firm.line}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="compare-heading">
+      <div class="section__head">
+        <p class="label">The alternatives</p>
+        <h2 id="compare-heading">Between public AI and a server of your own.</h2>
+        <p>Public AI is easy but sends your data away. Your own server keeps it in-house but needs expertise and a large up-front cost. Umbreonics sits between them.</p>
+      </div>
+      <Comparison />
+    </section>
+
+    <div class="section"><PilotCallout /></div>
+    <div class="section"><ContactBand /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; gap: var(--space-5); padding-top: clamp(var(--space-7), 8vw, 5.9rem); }
+  .hero h1 { max-width: 15em; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2); }
+  .facts {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--space-7) 0 0;
+    border-top: 1px solid var(--color-line); padding-top: var(--space-5);
+  }
+  .facts div { border-left: 1px solid var(--color-line); padding-inline: var(--space-5) var(--space-3); }
+  .facts div:first-child { border-left: 0; padding-left: 0; }
+  .facts dt {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.625rem;
+    letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--color-text);
+  }
+  .facts dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-weight: 700; color: var(--color-heading); }
+
+  .problem { grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); gap: var(--space-5) clamp(var(--space-6), 6vw, 4.4rem); }
+  .problem__head { display: grid; gap: var(--space-4); align-content: start; }
+  .problem__body { display: grid; gap: var(--space-4); max-width: 42rem; }
+  .problem__stat {
+    padding-left: var(--space-5); border-left: 2px solid var(--color-accent);
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 1.8rem);
+    line-height: 1.42; letter-spacing: -0.016em; color: var(--color-heading);
+  }
+  .problem__source { padding-left: var(--space-5); font-family: var(--font-mono); font-size: 0.75rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+
+  .band { margin-top: var(--space-8); }
+  .band__inner { display: grid; gap: var(--space-7); padding-block: var(--space-8); }
+  .band__note {
+    border-top: 1px solid rgb(184 195 207 / 0.16); padding-top: var(--space-5);
+    font-size: 0.9375rem; max-width: 56rem;
+  }
+
+  .firms {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-7);
+    list-style: none; padding: 0;
+  }
+  .firms li { display: grid; gap: var(--space-2); align-content: start; border-top: 1px solid var(--color-line); padding: var(--space-5) 0 var(--space-6); }
+  .firms__name { font-size: 1.0625rem; }
+  .firms p { font-size: 0.9375rem; }
+
+  @media (max-width: 52rem) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) 0; }
+    .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .problem { grid-template-columns: 1fr; }
+    .cards, .firms { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 26rem) {
+    .facts { grid-template-columns: 1fr; }
+    .facts div { border-left: 0; padding-left: 0; }
+  }
+</style>
