@@ -1,0 +1,106 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+
+const hardware = [
+  { label: 'GPUs', value: site.hardware.gpus },
+  { label: 'GPU memory', value: `${site.hardware.memory} in total` },
+  { label: 'Where', value: 'Florence, South Carolina' },
+  { label: 'Status', value: `Arriving for the ${site.launch} launch` },
+];
+const software = [
+  { label: 'Models', value: 'Open-weight language models, such as gpt-oss-120b, which fits on a single one of the four GPUs.' },
+  { label: 'Serving', value: 'vLLM and TensorRT-LLM, open-source software that runs the models on the GPUs.' },
+  { label: 'Your documents', value: "A search index over each customer's own documents, so answers can cite the file they came from." },
+  { label: 'Fine-tuning', value: "Fine-tuning on a customer's own data, where it makes the work better." },
+  { label: 'Upgrades', value: 'When better open-weight models are released, customers move to them without changing tools.' },
+];
+---
+<BaseLayout
+  title="How it works · Umbreonics"
+  description={`How Umbreonics keeps a business's data on its own GPUs in Florence, South Carolina: the data flow, the promises, the hardware and the software. Going live ${site.launch}.`}
+>
+  <div class="container">
+    <section class="page-head" aria-labelledby="page-heading">
+      <p class="label">How it works</p>
+      <h1 id="page-heading">Your data stays on our hardware.</h1>
+      <p class="lede">
+        Umbreonics will answer your team's questions and do its routine work on GPUs we own in Florence,
+        South Carolina, from {site.launch}. Here is what goes in, where it is processed, and what comes back.
+      </p>
+    </section>
+  </div>
+
+  <section class="dark band" aria-labelledby="flow-heading">
+    <div class="container band__inner">
+      <h2 id="flow-heading" class="visually-hidden">The data flow</h2>
+      <FlowDiagram />
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section" aria-labelledby="promises-heading">
+      <div class="section__head">
+        <p class="label">Two promises</p>
+        <h2 id="promises-heading">What we will never do with your data.</h2>
+      </div>
+      <ul class="promises">
+        <li>
+          <h3>No outside AI provider sees it.</h3>
+          <p>Every request is handled on our own GPUs in Florence. Nothing is passed to a public AI service.</p>
+        </li>
+        <li>
+          <h3>It never trains anyone else's model.</h3>
+          <p>A model fine-tuned on your data is used for your business only.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="hardware-heading">
+      <div class="section__head">
+        <p class="label">The hardware</p>
+        <h2 id="hardware-heading">Four Blackwell GPUs, owned, not rented.</h2>
+        <p>Owning the hardware is what lets us charge one flat price per business and keep every customer's data on machines we control.</p>
+      </div>
+      <dl class="specs">
+        {hardware.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="software-heading">
+      <div class="section__head">
+        <p class="label">The software</p>
+        <h2 id="software-heading">Open models, kept up to date.</h2>
+      </div>
+      <dl class="specs">
+        {software.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+      </dl>
+    </section>
+
+    <div class="section"><ContactBand /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { display: grid; gap: var(--space-5); padding-top: clamp(var(--space-7), 8vw, 5.9rem); max-width: 50rem; }
+  .band { margin-top: var(--space-7); }
+  .band__inner { padding-block: var(--space-8); }
+  .promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); list-style: none; padding: 0; }
+  .promises li {
+    display: grid; gap: var(--space-2); align-content: start;
+    background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-6) var(--space-5);
+  }
+  .specs { display: grid; margin: 0; max-width: 56rem; }
+  .specs div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); border-top: 1px solid var(--color-line); padding-block: var(--space-4); }
+  .specs dt {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.6875rem;
+    letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--color-text); padding-top: 0.2em;
+  }
+  .specs dd { margin: 0; color: var(--color-heading); }
+  @media (max-width: 52rem) {
+    .promises { grid-template-columns: 1fr; }
+    .specs div { grid-template-columns: 1fr; gap: var(--space-1); }
+  }
+</style>
