@@ -1,0 +1,29 @@
+---
+import { site } from '../lib/site';
+import Mark from './Mark.astro';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer dark">
+  <div class="container site-footer__inner">
+    <a class="site-footer__brand" href="/"><Mark size={22} />{site.name}</a>
+    <p class="site-footer__legal">
+      {site.legalName} · {site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href="/privacy/">Privacy</a>
+    </p>
+    <p class="site-footer__legal">© {year} {site.legalName}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--space-8); }
+  .site-footer__inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-3) var(--space-6); padding-block: var(--space-6);
+  }
+  .site-footer__brand {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-family: var(--font-display); font-weight: 700; color: var(--color-on-ink); text-decoration: none;
+  }
+  .site-footer__legal { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; color: var(--color-mist); }
+  .site-footer__legal a { color: var(--color-on-ink); }
+</style>
