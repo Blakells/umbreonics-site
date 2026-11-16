@@ -1,0 +1,51 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import PilotCallout from '../components/PilotCallout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../lib/content';
+import { site } from '../lib/site';
+---
+<BaseLayout
+  title="Services · Umbreonics"
+  description="Umbreonics Workspace, the Private Inference API and the Launch Package: private AI for small businesses, quoted for each business."
+>
+  <div class="container">
+    <section class="page-head" aria-labelledby="page-heading">
+      <p class="label">Services</p>
+      <h1 id="page-heading">Three ways to bring private AI into your business.</h1>
+      <p class="lede">
+        All three run on our own hardware in Florence and go live in {site.launch}. Most businesses start
+        with Workspace and the Launch Package; the API is for teams with a developer or a tool that needs one.
+      </p>
+    </section>
+
+    <div class="services">
+      {content.services.map((service) => <ServiceCard service={service} level="h2" full />)}
+    </div>
+
+    <section class="section pricing" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading">How pricing works</h2>
+      <div class="prose">
+        <p>Every business is quoted individually, after a short conversation about what it needs.</p>
+        <ul>
+          <li><strong>Workspace</strong> is one flat monthly price for the whole business, not a price per seat, so adding people does not raise the bill.</li>
+          <li><strong>The Private Inference API</strong> is billed by use.</li>
+          <li><strong>The Launch Package</strong> is a fixed scope, quoted once.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section"><PilotCallout /></div>
+    <div class="section"><ContactBand /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { display: grid; gap: var(--space-5); padding-top: clamp(var(--space-7), 8vw, 5.9rem); max-width: 50rem; }
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); padding-top: var(--space-7); }
+  .pricing { max-width: var(--measure); }
+  @media (max-width: 52rem) {
+    .services { grid-template-columns: 1fr; }
+  }
+</style>
