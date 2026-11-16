@@ -1,0 +1,72 @@
+---
+import ContactBand from '../components/ContactBand.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { content } from '../lib/content';
+import { site } from '../lib/site';
+---
+<BaseLayout
+  title="About · Umbreonics"
+  description={`Umbreonics LLC is a Florence, South Carolina company building private AI for small businesses. Founded by ${site.founder}; going live ${site.launch}.`}
+>
+  <div class="container">
+    <section class="page-head" aria-labelledby="page-heading">
+      <p class="label">About</p>
+      <h1 id="page-heading">A Florence company, building private AI for local businesses.</h1>
+      <p class="lede">
+        {site.legalName} is a South Carolina company based in Florence. It is building private AI for small
+        businesses that handle client data, on hardware it owns and runs itself.
+      </p>
+    </section>
+
+    <section class="section founder" aria-labelledby="founder-heading">
+      <div class="section__head">
+        <p class="label">Founder</p>
+        <h2 id="founder-heading">{site.founder}</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Blake designed the Umbreonics platform and is building it himself: four GPUs, a Threadripper PRO
+          workstation and custom liquid cooling. He will run it from Florence, so the person who answers your
+          email is the person who runs the hardware.
+        </p>
+        <p>
+          His background is in vehicle telemetry, CAN bus reverse engineering and the Python automation and
+          data tooling behind the product.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-heading">
+      <div class="section__head">
+        <p class="label">Where we are</p>
+        <h2 id="timeline-heading">Going live in {site.launch}.</h2>
+      </div>
+      <ol class="timeline">
+        {content.timeline.map((step) => (
+          <li>
+            <p class="timeline__when">{step.when}</p>
+            <h3 class="timeline__what">{step.what}</h3>
+            <p>{step.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="section"><ContactBand /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head { display: grid; gap: var(--space-5); padding-top: clamp(var(--space-7), 8vw, 5.9rem); max-width: 50rem; }
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); list-style: none; padding: 0; }
+  .timeline li { display: grid; gap: var(--space-2); align-content: start; border-top: 2px solid var(--color-line-strong); padding-top: var(--space-4); }
+  .timeline__when {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.6875rem;
+    letter-spacing: var(--label-tracking); text-transform: uppercase; color: var(--color-accent);
+  }
+  .timeline__what { font-size: 1.125rem; }
+  .timeline p:last-child { font-size: 0.9375rem; }
+  @media (max-width: 52rem) {
+    .timeline { grid-template-columns: 1fr; }
+  }
+</style>
