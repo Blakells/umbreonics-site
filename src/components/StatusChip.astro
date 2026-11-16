@@ -1,0 +1,15 @@
+---
+import { site } from '../lib/site';
+---
+<p class="chip"><span class="chip__dot" aria-hidden="true"></span>{site.status}</p>
+
+<style>
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start;
+    padding: 0.5rem 1rem 0.5rem 0.875rem; border-radius: 999px;
+    border: 1px solid rgb(31 111 98 / 0.34); background: var(--color-card);
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.6875rem; line-height: 1.5;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);
+  }
+  .chip__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+</style>
