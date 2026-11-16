@@ -1,0 +1,17 @@
+# Facts used on more than one page. Change a fact here and every page follows.
+name: Umbreonics
+legalName: Umbreonics LLC
+url: https://umbreonics.com
+email: contact@umbreonics.com
+location: Florence, SC
+founder: Blake Bailey
+launch: January 2027
+# The status chip. After launch, this is the one line to change.
+status: Going live January 2027 · Taking five pilot businesses
+hardware:
+  gpus: 4 × NVIDIA RTX PRO 6000 Blackwell
+  memory: 384 GB
+problem:
+  figure: 82%
+  claim: of small businesses hit a barrier when they try to use AI more deeply. The top reason is data security.
+  source: Bluevine, Small Business AI Trends Report 2026 (942 owners surveyed)
