@@ -1,0 +1,100 @@
+# Content used on more than one page: the services, the data flow, the firms, the comparison and the timeline.
+services:
+  - name: Umbreonics Workspace
+    kind: Subscription
+    summary: "A private AI assistant for the whole team: chat, answers from company files, and drafts of emails, quotes and procedures."
+    includes:
+      - Chat and search across your own documents
+      - Answers that point back to the file they came from
+      - Drafts of emails, quotes and procedures
+      - One flat monthly price for the business, not per seat
+    suits: Any team that wants an assistant that knows its own files.
+  - name: Private Inference API
+    kind: Usage-based
+    summary: OpenAI-compatible endpoints for open-weight models, including versions fine-tuned on your own data.
+    includes:
+      - OpenAI-compatible endpoints
+      - Open-weight models, hosted in Florence
+      - Fine-tunes built on your own data
+      - Billed by use, not by headcount
+    suits: Firms with a developer, or a tool that needs an AI endpoint.
+  - name: Launch Package
+    kind: One-time
+    summary: "Fixed-scope setup: we connect your documents, build your first three workflows and train your staff."
+    includes:
+      - Documents connected and indexed
+      - First three workflows built with you
+      - Staff trained, in plain language
+      - On site in Florence or remote
+    suits: Every new Workspace customer. Pilot businesses get it at a discount.
+flow:
+  - label: In
+    title: From your business
+    items:
+      - Files, email and CRM records
+      - Staff questions and requests
+      - Routine tasks to automate
+  - label: Umbreonics private AI stack
+    title: Where the work happens
+    items:
+      - A search index over your documents
+      - Open-weight models, fine-tuned where useful
+      - A workflow engine for repeat tasks
+  - label: Out
+    title: Back to your team
+    items:
+      - Answers that cite their sources
+      - Drafts of emails, quotes and procedures
+      - Tasks done on a schedule
+firms:
+  - name: Accounting and tax practices
+    line: Client ledgers, returns and payroll questions answered from one place.
+  - name: Law offices
+    line: Case files and correspondence searched, with a citation for every answer.
+  - name: Insurance agencies
+    line: Policy language and client records looked up in plain English.
+  - name: Real-estate brokerages
+    line: Contracts, listings and client notes kept in-house and close at hand.
+  - name: Contractors
+    line: Quotes and change orders drafted from your own past jobs.
+  - name: Other small firms
+    line: Any Florence-area business whose work involves client data it would rather not hand over.
+comparison:
+  criteria:
+    - Where your data goes
+    - Setup
+    - Fit to your work
+    - How the cost grows
+  options:
+    - name: Public AI subscriptions
+      values:
+        - A third-party cloud
+        - Self-serve
+        - General-purpose
+        - Per seat, rising with headcount
+    - name: Umbreonics
+      ours: true
+      values:
+        - Dedicated GPUs in South Carolina
+        - Done for you, on site or remote
+        - Workflows and fine-tunes on your data
+        - One flat monthly price per business
+    - name: Do-it-yourself servers
+      values:
+        - Stays in-house
+        - Needs in-house expertise
+        - Possible, with expertise
+        - Large up-front hardware cost
+timeline:
+  - when: October 2026
+    what: Company formed
+    detail: Umbreonics LLC registered in South Carolina.
+  - when: Nov – Dec 2026
+    what: Building now
+    detail: The GPU platform, its liquid cooling and the software stack.
+  - when: January 2027
+    what: Go live
+    detail: The GPUs arrive and private AI comes online.
+  - when: Early 2027
+    what: Pilots, then launch
+    detail: Five pilot businesses, then Workspace and the API open to every business.
