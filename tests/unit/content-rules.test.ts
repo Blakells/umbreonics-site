@@ -14,10 +14,11 @@ describe('findViolations', () => {
     expect(ids('delivered to a Gmail inbox')).toEqual([]);
   });
 
-  it('flags phone numbers and tel: links, but not dates or counts', () => {
+  it('flags phone numbers and tel: links, but not dates, counts or words ending in tel:', () => {
     expect(ids('call (555) 010-0199')).toEqual(['phone']);
     expect(ids('<a href="tel:+15550100199">')).toEqual(['phone']);
     expect(ids('October 2026, 384 GB, 4 × RTX PRO 6000')).toEqual([]);
+    expect(ids('hotel: downtown, intel: gathered')).toEqual([]);
   });
 
   it("flags a link to Blake's personal site", () => {

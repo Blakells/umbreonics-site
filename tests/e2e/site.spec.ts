@@ -47,6 +47,19 @@ for (const path of PAGES) {
       await expect(page.locator('form')).toHaveCount(0);
     });
 
+    test('aligns the page heading with the header and keeps the footer at the bottom', async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(path);
+      const layout = await page.evaluate(() => ({
+        brandLeft: Math.round(document.querySelector('.site-header__brand')!.getBoundingClientRect().left),
+        h1Left: Math.round(document.querySelector('h1')!.getBoundingClientRect().left),
+        footerBottom: Math.round(document.querySelector('footer')!.getBoundingClientRect().bottom),
+        viewportHeight: window.innerHeight,
+      }));
+      expect(layout.h1Left).toBe(layout.brandLeft);
+      expect(layout.footerBottom).toBeGreaterThanOrEqual(layout.viewportHeight);
+    });
+
     test('loads nothing from any other site', async ({ page }) => {
       const outside: string[] = [];
       page.on('request', (request) => {

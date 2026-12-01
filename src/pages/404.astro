@@ -2,14 +2,16 @@
 import Button from '../components/Button.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Page not found · Umbreonics" description="This page does not exist. Go back to the start, or get in touch.">
-  <div class="container not-found">
-    <p class="label">404</p>
-    <h1>This page does not exist.</h1>
-    <p class="lede">The link may be old, or the address mistyped.</p>
-    <div class="not-found__actions">
-      <Button href="/">Back to the start</Button>
-      <Button href="/contact/" variant="secondary">Contact</Button>
+<BaseLayout title="Page not found · Umbreonics" description="This page does not exist. Go back to the start, or get in touch." noindex>
+  <div class="container">
+    <div class="not-found">
+      <p class="label">404</p>
+      <h1>This page does not exist.</h1>
+      <p class="lede">The link may be old, or the address mistyped.</p>
+      <div class="not-found__actions">
+        <Button href="/">Back to the start</Button>
+        <Button href="/contact/" variant="secondary">Contact</Button>
+      </div>
     </div>
   </div>
 </BaseLayout>

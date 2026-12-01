@@ -60,4 +60,10 @@ describe('serveDir', () => {
     expect(inside.status).toBe(404);
     expect(await inside.text()).not.toContain('root:');
   });
+
+  it('answers a protocol-relative path with 404 instead of the home page', async () => {
+    const protoRel = await fetch(`${server.url}//evil.com`);
+    expect(protoRel.status).toBe(404);
+    expect(await protoRel.text()).toBe('<h1>off track</h1>');
+  });
 });

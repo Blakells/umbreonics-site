@@ -10,7 +10,7 @@ export const RULES = [
   {
     id: 'phone',
     message: 'a phone number or tel: link',
-    pattern: /tel:|\(\d{3}\)\s?\d{3}[-.\s‑]\d{4}\b|\b\d{3}[-.‑]\d{3}[-.‑]\d{4}\b/gi,
+    pattern: /\btel:|\(\d{3}\)\s?\d{3}[-.\s‑]\d{4}\b|\b\d{3}[-.‑]\d{3}[-.‑]\d{4}\b/gi,
   },
   { id: 'personal-site', message: "a link to Blake's personal site", pattern: /blakells\.dev/gi },
   { id: 'testimonial', message: 'a testimonial or "trusted by" claim', pattern: /\btestimonials?\b|\btrusted by\b/gi },

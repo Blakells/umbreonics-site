@@ -30,7 +30,13 @@ export async function serveDir(dir, port = 0) {
   const server = createServer(async (req, res) => {
     let path;
     try {
-      path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+      const parsed = new URL(req.url ?? '/', 'http://localhost');
+      if (parsed.origin !== 'http://localhost') {
+        const page = await readFile(join(root, '404.html')).catch(() => Buffer.from('Not found'));
+        res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }).end(page);
+        return;
+      }
+      path = decodeURIComponent(parsed.pathname);
     } catch {
       res.writeHead(400).end();
       return;
